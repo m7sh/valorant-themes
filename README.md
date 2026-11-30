@@ -9,10 +9,14 @@ Deadlock ice-blue steel, and so on.
 
 Every theme ships with:
 
-- a dark `colors.toml` used by Omarchy for the shell, Hyprland, terminals, btop,
-  Neovim, VS Code, btop and the rest of the themed apps;
+- a bespoke `colors.toml` (dark mode for 27 agents, crisp light mode for Jett,
+  Sage and Waylay) used by Omarchy for the shell, Hyprland, terminals, btop,
+  Neovim, VS Code and the rest of the themed apps;
 - a branded **3840×2160** signature wallpaper named after the agent and its two key
   abilities;
+- an official **signature-ability intro video** (`backgrounds/intros/`) sourced from
+  Riot's gameplay showcase clips (plays automatically on theme switch and session
+  start via Omarchy's intro engine);
 - the collected agent artwork, re-encoded as high-quality WebP at up to 4K;
 - a theme switcher **preview card**, a per-agent `shell.toml` (bar accent and
   Hyprland border gradient), and a branded **Plymouth boot logo**;
@@ -184,11 +188,15 @@ themes/valorant-jett/
     ├── 0-jett-signature.webp    # branded 3840x2160 signature wallpaper
     ├── 1-jett1.webp             # collected artwork, up to 4K
     ├── 2-jett2.webp
-    └── ...
+    ├── ...
+    └── intros/
+        └── 0-jett-signature.mp4 # silent 1080p signature-ability intro clip
 ```
 
 The `0-` wallpaper is always the signature piece, so a freshly applied theme
-immediately shows the agent and its abilities. Extra backgrounds can be cycled with
+immediately shows the agent and its abilities — and its matching `intros/0-…-signature.mp4`
+plays that agent's real signature-ability gameplay clip when switching themes (toggle
+with `omarchy theme bg intro toggle`). Extra backgrounds can be cycled with
 `omarchy theme bg next`.
 
 `shell.toml` only overrides the identity-specific keys (bar active colour, border
@@ -222,6 +230,7 @@ The bundle is reproducible:
 
 ```bash
 python3 tools/fetch-assets.py        # re-download agent renders and fonts
+python3 tools/fetch_intros.py        # fetch & encode 30 signature ability intros
 python3 tools/build.py                # regenerate palettes and all wallpapers
 python3 tools/build.py --no-walls     # regenerate colours only (fast)
 python3 tools/build.py --only jett    # one agent
@@ -240,6 +249,7 @@ This is an unofficial fan project. **VALORANT and all agent artwork are property
 Riot Games, Inc.** It is not affiliated with, endorsed by, or sponsored by Riot Games.
 
 - Agent renders: [valorant-api.com](https://valorant-api.com/)
+- Signature ability showcase clips: [playvalorant.com](https://playvalorant.com/en-us/agents/)
 - Fonts: [Bebas Neue](https://github.com/dharmatype/Bebas-Neue) and
   [Rajdhani](https://github.com/itfoundry/rajdhani), both SIL Open Font License.
 - Collected wallpapers: the bundle owner's collection; re-encoded to WebP for size.
